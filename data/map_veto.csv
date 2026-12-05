@@ -1,0 +1,6 @@
+veto_id,match_id,team_id,map_id,action,order_number
+1,1,1,1,ban,1
+2,1,2,2,ban,2
+3,1,1,3,pick,3
+4,1,2,4,pick,4
+5,1,1,5,ban,5
