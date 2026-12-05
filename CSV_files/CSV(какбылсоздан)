@@ -1,0 +1,16 @@
+Для CSV данных была использована встроенная в гугл модель а промт был следующим: Я создал тестовые csv по 3 штуки на каждой данных дополни их до 50+ csv данными как в моем примере ниже: team_id,name,tag,region,created_at
+1,Natus Vincere,NAVI,EU,2009-12-17 10:00:00+00
+2,FaZe Clan,FaZe,EU,2016-01-20 12:00:00+00
+3,Team Vitality,VIT,EU,2018-10-08 14:30:00+00
+ и player_id,nickname,first_name,last_name,country,current_team_id
+1,s1mple,Oleksandr,Kostyliev,UKR,1
+2,b1t,Valeriy,Vakhovskiy,UKR,1
+ и  tournament_id,name,prize_pool,start_date,end_date,status
+1,PGL Major Copenhagen 2024,1250000.00,2024-03-17,2024-03-31,Completed
+2,IEM Katowice 2024,1000000.00,2024-01-31,2024-02-11,Completed
+ и  match_id,tournament_id,team1_id,team2_id,winner_team_id,match_date,stage,format
+1,1,1,2,1,2024-03-31 19:00:00+00,Final,BO3
+2,1,3,4,3,2024-03-30 16:00:00+00,Semifinal,BO3
+ и stat_id,match_map_id,player_id,kills,deaths,assists,rating,adr
+1,1,1,23,12,5,1.45,92.4
+2,1,2,18,14,3,1.12,74.8
