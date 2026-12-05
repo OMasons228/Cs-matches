@@ -1,0 +1,120 @@
+```mermaid
+erDiagram
+    team {
+        BIGSERIAL team_id PK
+        VARCHAR name
+        VARCHAR tag
+        VARCHAR region
+        TIMESTAMP created_at
+    }
+    player {
+        BIGSERIAL player_id PK
+        VARCHAR nickname
+        VARCHAR first_name
+        VARCHAR last_name
+        VARCHAR country
+        BIGINT current_team_id FK
+    }
+    player_profile {
+        BIGSERIAL profile_id PK
+        BIGINT player_id FK
+        VARCHAR crosshair_code
+        NUMERIC sensitivity
+        VARCHAR resolution
+        INT mouse_dpi
+        TEXT social_links
+        TEXT bio
+    }
+    team_membership {
+        BIGSERIAL membership_id PK
+        BIGINT player_id FK
+        BIGINT team_id FK
+        DATE joined_at
+        DATE left_at
+        VARCHAR role
+    }
+    tournament {
+        BIGSERIAL tournament_id PK
+        VARCHAR name
+        NUMERIC prize_pool
+        DATE start_date
+        DATE end_date
+        VARCHAR status
+    }
+    match {
+        BIGSERIAL match_id PK
+        BIGINT tournament_id FK
+        BIGINT team1_id FK
+        BIGINT team2_id FK
+        BIGINT winner_team_id FK
+        TIMESTAMP match_date
+        VARCHAR stage
+        VARCHAR format
+    }
+    map {
+        BIGSERIAL map_id PK
+        VARCHAR name
+        BOOLEAN is_active_pool
+    }
+    map_veto {
+        BIGSERIAL veto_id PK
+        BIGINT match_id FK
+        BIGINT team_id FK
+        BIGINT map_id FK
+        VARCHAR action
+        INT order_number
+    }
+    match_map {
+        BIGSERIAL match_map_id PK
+        BIGINT match_id FK
+        BIGINT map_id FK
+        INT map_number
+        INT team1_score
+        INT team2_score
+        BIGINT winner_team_id FK
+    }
+    player_map_stats {
+        BIGSERIAL stat_id PK
+        BIGINT match_map_id FK
+        BIGINT player_id FK
+        INT kills
+        INT deaths
+        INT assists
+        NUMERIC rating
+        NUMERIC adr
+    }
+    weapon {
+        BIGSERIAL weapon_id PK
+        VARCHAR name
+        VARCHAR type
+        INT cost
+    }
+    player_weapon_stats {
+        BIGSERIAL weapon_stat_id PK
+        BIGINT match_map_id FK
+        BIGINT player_id FK
+        BIGINT weapon_id FK
+        INT kills
+        INT damage_dealt
+        INT headshots
+        NUMERIC accuracy
+    }
+    team ||--o{ player : "current_team"
+    player ||--|| player_profile : "has_profile"
+    player ||--o{ team_membership : "player_history"
+    team ||--o{ team_membership : "team_history"
+    tournament ||--o{ match : "hosts"
+    team ||--o{ match : "team1"
+    team ||--o{ match : "team2"
+    team ||--o{ match : "winner"
+    match ||--o{ map_veto : "has_veto"
+    team ||--o{ map_veto : "veto_action_by"
+    map ||--o{ map_veto : "veto_map"
+    match ||--|{ match_map : "contains_maps"
+    map ||--o{ match_map : "played_on"
+    team ||--o{ match_map : "map_winner"
+    match_map ||--o{ player_map_stats : "has_stats"
+    player ||--o{ player_map_stats : "records_stats"
+    match_map ||--o{ player_weapon_stats : "has_weapon_stats"
+    player ||--o{ player_weapon_stats : "records_weapon_stats"
+    weapon ||--o{ player_weapon_stats : "used_in_stats"
