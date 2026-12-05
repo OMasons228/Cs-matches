@@ -1,0 +1,20 @@
+name: cs_matches_project
+
+services:
+  db:
+    image: postgres:16
+    container_name: cs_matches_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: cs_matches_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./data:/var/csv_data
+
+volumes:
+  postgres_data:

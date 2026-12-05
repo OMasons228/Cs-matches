@@ -1,0 +1,6 @@
+membership_id,player_id,team_id,joined_at,left_at,role
+1,1,1,2021-10-01,,AWPer
+2,2,1,2021-12-01,,Rifler
+3,3,3,2018-10-08,,AWPer
+4,4,5,2023-11-01,,Rifler
+5,5,4,2022-01-03,,AWPer

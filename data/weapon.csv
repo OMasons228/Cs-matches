@@ -1,0 +1,6 @@
+weapon_id,name,type,cost
+1,AK-47,Rifle,2700
+2,M4A1-S,Rifle,2900
+3,AWP,Sniper Rifle,4750
+4,Desert Eagle,Pistol,700
+5,USP-S,Pistol,200
